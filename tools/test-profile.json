@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "越南 2026 BHYT 5 年連續投保與 6 個月基準薪資同付封頂試算（Luật 51/2024/QH15、NĐ 188/2025/NĐ-CP、NQ 261/2025/QH15、NĐ 161/2026/NĐ-CP：2026-H1 2,340,000₫／14,040,000₫ 與 2026-H2 2,530,000₫／15,180,000₫、Điều 18.2.c 年中換算公式、12 類三級醫院就醫路徑與 <15% 單次免付門檻）之越英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vn-bhyt-cap-2026",
+      "name": "輸入 2026 上／下半年期間、BHYT 給付比例（80/95/100%）、5 年連續投保狀態、三級醫院就醫路徑、前期累計合格自付額與本次就醫費用，即時試算 BHYT 給付、自付額、5 年免付省下金額、剩餘封頂差額並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見本次 BHYT 給付、5 年免付達標狀態與四項關鍵指標",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "越南 BHYT 投保人於醫院結帳或門診前快速核對 6 個月基準薪資同付上限與免付資格"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，下拉選單不截斷，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 年中基準薪資換算公式與三級醫院給付差異"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "VN-BHYT-AMOUNT: Strict integer VND parser (0 decimals, ungrouped, unsigned, 0..2,000,000,000)",
+      "regional": true
+    },
+    "evalPeriodField": {
+      "kind": "field",
+      "basis": "Dual-period 2026 enum (2026-H2 = 2,530,000 VND per NĐ 161/2026; 2026-H1 = 2,340,000 VND per NĐ 73/2024)",
+      "regional": true
+    },
+    "benefitRatePctField": {
+      "kind": "field",
+      "basis": "Điều 22.1 Luật 51/2024/QH15 + Nghị quyết 261/2025/QH15: Benefit rate enum (80 | 95 | 100)",
+      "regional": true
+    },
+    "has5YearsContinuousField": {
+      "kind": "field",
+      "basis": "Điều 22.1.d + NĐ 188/2025 Điều 18.1: 5-year continuous participation boolean flag (0 | 1)",
+      "regional": true
+    },
+    "careRouteField": {
+      "kind": "field",
+      "basis": "Điều 22.4 Luật 51/2024/QH15 + NĐ 188/2025 Điều 19: 12 statutory 3-tier hospital care routes",
+      "regional": true
+    },
+    "priorH1QualifyingCopayField": {
+      "kind": "field",
+      "basis": "Điều 18.2.c NĐ 188/2025: Prior 2026-H1 qualifying co-pay 0..500,000,000 VND",
+      "regional": true
+    },
+    "priorH2QualifyingCopayField": {
+      "kind": "field",
+      "basis": "Prior 2026-H2 qualifying co-pay 0..500,000,000 VND (must be 0 in 2026-H1)",
+      "regional": true
+    },
+    "priorH2InH1GuardField": {
+      "kind": "field",
+      "basis": "Chronological guard: priorH2QualifyingCopayVnd > 0 rejected when evalPeriod = 2026-H1",
+      "regional": true
+    },
+    "visitCoveredCostField": {
+      "kind": "field",
+      "basis": "Current visit BHYT-covered cost 0..2,000,000,000 VND",
+      "regional": true
+    },
+    "visitNonBhytCostField": {
+      "kind": "field",
+      "basis": "Điều 20 NĐ 188/2025: Non-BHYT / on-demand surcharge 0..2,000,000,000 VND (never counts toward 6x cap)",
+      "regional": true
+    },
+    "smallVisit15PctH2Boundary": {
+      "kind": "boundary",
+      "basis": "Điều 22.1.b + NĐ 188 Điều 17.1: 2026-H2 strict '< 379,500 VND' single-visit 100% exemption cliff",
+      "regional": true
+    },
+    "smallVisit15PctH1Boundary": {
+      "kind": "boundary",
+      "basis": "Điều 22.1.b + NĐ 188 Điều 17.1: 2026-H1 strict '< 351,000 VND' single-visit 100% exemption cliff",
+      "regional": true
+    },
+    "capH2StrictGtBoundary": {
+      "kind": "boundary",
+      "basis": "Điều 22.1.d: 2026-H2 strict '>' 15,180,000 VND exemption trigger (14,180,000 + 1,000,000 = 0 saved; +1 VND = 1 VND saved)",
+      "regional": true
+    },
+    "midYearH1BypassBoundary": {
+      "kind": "boundary",
+      "basis": "Điều 18.2.c NĐ 188/2025: H1 >= 14,040,000 VND bypasses H2 mid-year transition formula",
+      "regional": true
+    },
+    "capH1ExactBoundary": {
+      "kind": "boundary",
+      "basis": "Điều 22.1.d: 2026-H1 strict '>' 14,040,000 VND exemption trigger",
+      "regional": true
+    },
+    "midYearHalfUpRoundingBoundary": {
+      "kind": "boundary",
+      "basis": "Điều 18.2.c estimator half-up rounding monotonicity around 6,000,000 VND H1 co-pay",
+      "regional": true
+    }
+  }
+}

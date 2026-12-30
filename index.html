@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="vi" data-region="VN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Tính mức cùng chi trả BHYT 5 năm liên tục 2026 (Luật 51/2024/QH15, NĐ 188/2025/NĐ-CP, NQ 261/2025/QH15, NĐ 161/2026/NĐ-CP): mốc 14.040.000₫ (H1) / 15.180.000₫ (H2), công thức chuyển tiếp Điều 18.2.c, ngưỡng &lt;15% và 3 cấp bệnh viện — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BHYT 5 Năm Liên Tục &amp; Trần Đồng Chi Trả 2026 (VN)">
+  <meta property="og:description" content="Công cụ tính toán chính xác bằng số nguyên BigInt (VND) cho quyền lợi BHYT 5 năm liên tục 2026, công thức chuyển tiếp lương cơ sở 01/07/2026 và phân cấp tuyến KCB ngoại tuyến.">
+  <title>BHYT 5 Năm Liên Tục &amp; Trần Đồng Chi Trả 2026</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="VN">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">BHYT 5 Năm Liên Tục &amp; Trần Đồng Chi Trả</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">VN · 2026 Luật 51/2024</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Chuyển sang tiếng Anh" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Hoàn tác" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Làm lại" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Chia sẻ liên kết ứng dụng" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Trợ giúp và cài đặt" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Lưu ý: Khung hiệu lực năm 2026 (01/01–31/12/2026) sắp hoặc đã kết thúc. Vui lòng kiểm tra mức lương cơ sở / mức tham chiếu mới nhất từ BHXH Việt Nam.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Dữ liệu lưu cục bộ bị lỗi hoặc thuộc phiên bản mới hơn. Đang dùng giá trị mặc định.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Xóa dữ liệu lưu</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Đã xảy ra lỗi ngoài dự kiến. Hãy đặt lại dữ liệu hoặc tải lại trang.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Đặt lại</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Mục hiển thị" data-aria-label="ariaTabs">
+      <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tab="result" data-text="tabResult">Kết quả</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="input" data-text="tabInput">Nhập liệu</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="detail" data-text="tabDetail">Chi tiết</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Quỹ BHYT thanh toán đợt này</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Đạt miễn 100% cùng chi trả</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">34.820.000 ₫</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Người bệnh trả: 5.180.000 ₫ · Miễn 5 năm: 2.820.000 ₫</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barBhytLabel">Quỹ BHYT trả</span>
+            <div class="bar-track"><span id="barBhytFill" class="bar-fill is-winner"></span></div>
+            <strong id="barBhytVal" class="bar-val num accent-text" dir="ltr">34.820.000 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barPatientLabel">Người bệnh trả</span>
+            <div class="bar-track"><span id="barPatientFill" class="bar-fill is-info"></span></div>
+            <strong id="barPatientVal" class="bar-val num" dir="ltr">5.180.000 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSavedLabel">Miễn 5 năm</span>
+            <div class="bar-track"><span id="barSavedFill" class="bar-fill is-net"></span></div>
+            <strong id="barSavedVal" class="bar-val num" dir="ltr">2.820.000 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRemainLabel">Còn đến mốc</span>
+            <div class="bar-track"><span id="barRemainFill" class="bar-fill is-warn"></span></div>
+            <strong id="barRemainVal" class="bar-val num" dir="ltr">0 ₫</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCapLabel">Mốc 6 tháng 2026</span>
+            <strong id="capOut" class="num accent-text" dir="ltr">15.180.000 ₫</strong>
+            <small id="capSub" class="cell-sub num" dir="ltr">Lương cơ sở H2: 2.530.000 ₫</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPaidCumLabel">Lũy kế đã đồng chi trả</span>
+            <strong id="paidCumOut" class="num accent-text" dir="ltr">15.180.000 ₫</strong>
+            <small id="paidCumSub" class="cell-sub num" dir="ltr">Lý thuyết trước miễn: 18.000.000 ₫</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSavedLabel">Miễn cùng chi trả đợt này</span>
+            <strong id="savedOut" class="num" dir="ltr">2.820.000 ₫</strong>
+            <small id="savedSub" class="cell-sub num" dir="ltr">Miễn trực tiếp tại cơ sở KCB</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainLabel">Còn lại đến mốc 6 tháng</span>
+            <strong id="remainOut" class="num" dir="ltr">0 ₫</strong>
+            <small id="remainSub" class="cell-sub num" dir="ltr">Đã chạm / vượt mốc năm 2026</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Chi tiết pháp lý (Luật 51/2024 &amp; NĐ 188/2025)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Quy tắc áp dụng</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowBaseLabel">Mức lương cơ sở / Ngưỡng &lt;15%</td>
+                <td id="rowBaseOut" class="num" dir="ltr">2.530.000 ₫ / 379.500 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowRouteLabel">Tỷ lệ hưởng theo tuyến &amp; thẻ</td>
+                <td id="rowRouteOut" class="num" dir="ltr">100% × 80% · Tính vào mốc 6 tháng</td>
+              </tr>
+              <tr>
+                <td data-text="rowPreCapLabel">BHYT trả trước miễn / Đồng chi trả</td>
+                <td id="rowPreCapOut" class="num" dir="ltr">32.000.000 ₫ / 8.000.000 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowPenaltyLabel">Chênh lệch trái tuyến (không tính mốc)</td>
+                <td id="rowPenaltyOut" class="num" dir="ltr">0 ₫</td>
+              </tr>
+              <tr>
+                <td data-text="rowNonBhytLabel">Ngoài danh mục / Theo yêu cầu (Điều 20)</td>
+                <td id="rowNonBhytOut" class="num" dir="ltr">0 ₫</td>
+              </tr>
+              <tr id="rowHistExcessTr" hidden>
+                <td data-text="rowHistExcessLabel">Phần vượt lịch sử (cần BHXH xác minh)</td>
+                <td id="rowHistExcessOut" class="num" dir="ltr">0 ₫</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Sao chép tóm tắt</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Xuất CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">In A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Chia sẻ</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Kèm kịch bản</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Thông tin thẻ BHYT, Tuyến KCB &amp; Chi phí</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Đặt lại</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Tình huống mẫu" data-aria-label="ariaPresets">
+          <button id="presetCrossCapBtn" type="button" class="chip-btn is-active" data-text="presetCrossCap">Vượt mốc H2 · 80%</button>
+          <button id="presetMidYearBtn" type="button" class="chip-btn" data-text="presetMidYear">Chuyển tiếp H1→H2</button>
+          <button id="presetOut50Btn" type="button" class="chip-btn" data-text="presetOut50">Ngoại trú 50% H2</button>
+          <button id="presetSpec40Btn" type="button" class="chip-btn" data-text="presetSpec40">Chuyên sâu 40%</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="evalPeriodLabel">Thời điểm khám chữa bệnh (2026)</span>
+            <select id="evalPeriodIn">
+              <option value="2026-H2" data-text="periodH2">2026-H2 (từ 01/07/2026 · 2.530.000₫)</option>
+              <option value="2026-H1" data-text="periodH1">2026-H1 (01/01–30/06/2026 · 2.340.000₫)</option>
+            </select>
+            <span id="evalPeriodPrintVal" class="print-only-val" aria-hidden="true"></span>
+          </label>
+          <label class="field">
+            <span data-text="benefitRateLabel">Mức hưởng trên thẻ BHYT (Điều 22.1 &amp; NQ 261)</span>
+            <select id="benefitRatePctIn">
+              <option value="80" data-text="rate80">80% (NLĐ, hộ gia đình, HSSV)</option>
+              <option value="95" data-text="rate95">95% (Hưu trí, mất sức lao động)</option>
+              <option value="100" data-text="rate100">100% (Trẻ &lt;6t, hộ nghèo, cận nghèo, ≥75t hưu trí XH)</option>
+            </select>
+            <span id="benefitRatePctPrintVal" class="print-only-val" aria-hidden="true"></span>
+          </label>
+          <label class="field">
+            <span data-text="has5YrLabel">Đủ 5 năm liên tục (gián đoạn ≤ 90 ngày)?</span>
+            <select id="has5YearsContinuousIn">
+              <option value="1" data-text="yes5Yr">Có (đủ 5 năm liên tục)</option>
+              <option value="0" data-text="no5Yr">Chưa đủ 5 năm (hoặc gián đoạn &gt; 90 ngày)</option>
+            </select>
+            <span id="has5YearsContinuousPrintVal" class="print-only-val" aria-hidden="true"></span>
+          </label>
+          <label class="field span-2">
+            <span data-text="careRouteLabel">Tuyến &amp; cấp khám chữa bệnh (Điều 22.4 &amp; NĐ 188 Điều 19)</span>
+            <select id="careRouteIn">
+              <option value="in_network" data-text="route_in_network">Đúng tuyến / Chuyển tuyến / Lưu trú / Cấp cứu (100% · Tính mốc)</option>
+              <option value="primary_level" data-text="route_primary_level">Cấp ban đầu / Ngoại trú PKĐK khu vực (Miễn 100% · Tính mốc)</option>
+              <option value="rare_severe_bypass" data-text="route_rare_severe_bypass">Bệnh hiếm / hiểm nghèo TT 01/2025 — Điều 22.4.a (100% · Tính mốc)</option>
+              <option value="special_region_inpatient" data-text="route_special_region_inpatient">DTTS / Hộ nghèo sinh sống vùng KK-ĐBKK hoặc xã/huyện đảo (nội trú chuyên sâu) — 22.4.b (100% · Tính mốc)</option>
+              <option value="basic_old_district" data-text="route_basic_old_district">Cấp cơ bản / chuyên sâu từng là tuyến huyện — 22.4.đ (100% · Tính mốc)</option>
+              <option value="basic_outpatient_lt50" data-text="route_basic_outpatient_lt50">Ngoại trú cấp cơ bản &lt;50đ hoặc tạm xếp (trừ tỉnh/TW cũ) — 22.4.e / Đ19.1 (100% · Tính mốc)</option>
+              <option value="basic_outpatient_50_70" data-text="route_basic_outpatient_50_70">Ngoại trú cấp cơ bản 50–&lt;70đ hoặc từng là tuyến tỉnh/TW — 22.4.e / Đ19.2–3 (H2: 50% · Tính mốc)</option>
+              <option value="basic_inpatient" data-text="route_basic_inpatient">Tự đi nội trú cấp cơ bản — Điều 22.4.d (100% · KHÔNG tính mốc)</option>
+              <option value="specialized_old_provincial_outpatient" data-text="route_specialized_old_provincial_outpatient">Ngoại trú chuyên sâu từng là tuyến tỉnh — 22.4.h / Đ19.4 (H2: 50% · KHÔNG tính mốc)</option>
+              <option value="specialized_old_provincial_inpatient" data-text="route_specialized_old_provincial_inpatient">Nội trú chuyên sâu từng là tuyến tỉnh — Điều 22.4.h (100% · KHÔNG tính mốc)</option>
+              <option value="specialized_inpatient" data-text="route_specialized_inpatient">Tự đi nội trú cấp chuyên sâu — Điều 22.4.g (40% · KHÔNG tính mốc)</option>
+              <option value="specialized_outpatient" data-text="route_specialized_outpatient">Tự đi ngoại trú cấp chuyên sâu (không thuộc ngoại lệ) (0% · KHÔNG tính mốc)</option>
+            </select>
+            <span id="careRoutePrintVal" class="print-only-val" aria-hidden="true"></span>
+          </label>
+          <label class="field">
+            <span data-text="priorH1Label">Đồng chi trả hợp lệ đã đóng 2026-H1 (₫)</span>
+            <input id="priorH1QualifyingCopayIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+          </label>
+          <label id="priorH2Field" class="field">
+            <span data-text="priorH2Label">Đồng chi trả hợp lệ đã đóng 2026-H2 trước đợt này (₫)</span>
+            <input id="priorH2QualifyingCopayIn" type="text" inputmode="numeric" autocomplete="off" value="10000000">
+          </label>
+          <label class="field">
+            <span data-text="visitCoveredLabel">Chi phí đợt này trong phạm vi BHYT (₫)</span>
+            <input id="visitCoveredCostIn" type="text" inputmode="numeric" autocomplete="off" value="40000000">
+          </label>
+          <label class="field">
+            <span data-text="visitNonBhytLabel">Chi phí ngoài BHYT / Phòng VIP / Theo yêu cầu (₫)</span>
+            <input id="visitNonBhytCostIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+          </label>
+        </div>
+
+        <p class="legal-note" data-text="legalNote">Ước tính tham khảo năm 2026 theo Luật 51/2024/QH15, NĐ 188/2025/NĐ-CP, NQ 261/2025/QH15 &amp; NĐ 161/2026/NĐ-CP. Điều 22.1.d chỉ miễn 100% phần cùng chi trả vượt chặt &gt; 6 tháng lương cơ sở khi đồng thời đủ 5 năm liên tục; Điều 22.4.d/g/h, phần chênh lệch trái tuyến và dịch vụ theo yêu cầu (Điều 20) không tính vào mốc 6 tháng. Làm tròn 1₫ (half-up) là quy ước ước tính.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Hoàn tác</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">Trợ giúp, Nguồn pháp lý (VN 2026) &amp; Quyền riêng tư</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Đóng trợ giúp" data-aria-label="ariaCloseHelp">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Căn cứ pháp lý chính thức 2026</h3>
+        <p data-text="sourcesBody">Luật BHYT sửa đổi 51/2024/QH15 (Điều 22 &amp; Điều 3.5.b); Nghị định 188/2025/NĐ-CP (Điều 17 ngưỡng &lt;15%, Điều 18 5 năm liên tục &amp; công thức chuyển tiếp khoản 2 điểm c, Điều 19 lộ trình ngoại trú 50% từ 01/07/2026, Điều 20 KCB theo yêu cầu); Nghị quyết 261/2025/QH15 (hộ cận nghèo &amp; người ≥75 tuổi hưởng trợ cấp hưu trí xã hội hưởng 100% từ 01/01/2026); Nghị định 161/2026/NĐ-CP (2.530.000₫ từ 01/07/2026); Nghị định 73/2024/NĐ-CP (2.340.000₫ 2026-H1); Thông tư 01/2025/TT-BYT; Công văn 2275/BHXH-CSYT &amp; 6872/BYT-BH.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Quy ước tính toán &amp; Phạm vi loại trừ</h3>
+        <p data-text="assumptionsBody">Số học nguyên BigInt (đồng Việt Nam, không dấu phẩy động) với làm tròn nửa lên (half-up) từng phép chia làm quy ước ước tính (phần mềm bệnh viện có thể chênh ±1₫). Loại trừ: quy định riêng lực lượng vũ trang (NĐ 70/2015 &amp; 74/2025), trần vật tư kỹ thuật cao (Điều 16), chi phí vận chuyển (Điều 14), điều trị vắt qua 31/12–01/01 và thanh toán trực tiếp do thiếu thuốc (Điều 55–57).</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Lưu dữ liệu trên thiết bị này (mặc định: tắt)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Lưu cục bộ</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Xóa dữ liệu đã lưu</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Cập nhật &amp; Ngoại tuyến</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Cập nhật ứng dụng</button>
+        <p data-text="browserUpdates">Ứng dụng tự kiểm tra bản mới khi có mạng.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="vn-bhyt-cap-offline.html" data-text="downloadOffline">Tải tệp HTML ngoại tuyến</a>
+        <p data-text="downloadHelp">Lưu một tệp HTML duy nhất dùng hoàn toàn không cần mạng.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=vn-bhyt-cap" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

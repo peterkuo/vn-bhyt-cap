@@ -1,0 +1,3 @@
+# Product Story — `vn-bhyt-cap`
+
+Vietnam's 2026 health insurance (*Bảo hiểm y tế — BHYT*) rules combine a mid-year base-salary hike (`2,340,000 → 2,530,000 VND` on `2026-07-01`), an unfamiliar proportional mid-year transition formula (*Nghị định 188/2025/NĐ-CP Điều 18.2.c*), a 12-route 3-tier hospital classification where only specific clauses count toward the 6-month cap (*Điều 22.1.d*), and a new `2026-01-01` 100% upgrade for near-poor households and `≥ 75` social-pension seniors (*Nghị quyết 261/2025/QH15*). `vn-bhyt-cap` gives patients and families an instant, 100% offline, exact-BigInt VND estimator in Vietnamese and English.

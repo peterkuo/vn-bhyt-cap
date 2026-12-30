@@ -1,0 +1,14 @@
+{
+  "name": "BHYT 5 Năm Liên Tục & Trần Đồng Chi Trả 2026 (VN)",
+  "short_name": "BHYT 5 Năm",
+  "description": "Vietnam 2026 BHYT 5-consecutive-year 6-month base-salary co-payment cap calculator (Law 51/2024/QH15, Decree 188/2025/ND-CP, Resolution 261/2025/QH15, Decree 161/2026/ND-CP) — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

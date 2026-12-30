@@ -1,0 +1,252 @@
+{
+  "amount": {
+    "digits": 0,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "15,180,000",
+      null
+    ],
+    "min": "0",
+    "max": "2000000000",
+    "extra": [
+      ["379500", 379500],
+      ["15180000", 15180000],
+      ["2000000000", 2000000000],
+      ["-1", null],
+      ["1000.5", null]
+    ],
+    "basis": "VN-BHYT-AMOUNT: Strict integer VND parser (0 decimals, ungrouped, unsigned, 0..2,000,000,000)"
+  },
+  "fields": {
+    "evalPeriodField": {
+      "field": "evalPeriod",
+      "outputId": "activeBaseSalaryVnd",
+      "evaluationDate": "2026-08-15",
+      "valid": ["2026-H2", 2530000],
+      "cases": [
+        ["", null],
+        ["2025-H2", null],
+        ["2027-H1", null]
+      ],
+      "basis": "Dual-period 2026 enum (2026-H2 = 2,530,000 VND per NĐ 161/2026; 2026-H1 = 2,340,000 VND per NĐ 73/2024)"
+    },
+    "benefitRatePctField": {
+      "field": "benefitRatePct",
+      "outputId": "baseBenefitRatePct",
+      "evaluationDate": "2026-08-15",
+      "valid": ["95", 95],
+      "cases": [
+        ["", null],
+        ["70", null],
+        ["110", null]
+      ],
+      "basis": "Điều 22.1 Luật 51/2024/QH15 + Nghị quyết 261/2025/QH15: Benefit rate enum (80 | 95 | 100)"
+    },
+    "has5YearsContinuousField": {
+      "field": "has5YearsContinuous",
+      "outputId": "visitCapExemptionSavedVnd",
+      "evaluationDate": "2026-08-15",
+      "valid": ["1", 2820000],
+      "cases": [
+        ["", null],
+        ["yes", null],
+        ["2", null]
+      ],
+      "basis": "Điều 22.1.d + NĐ 188/2025 Điều 18.1: 5-year continuous participation boolean flag (0 | 1)"
+    },
+    "careRouteField": {
+      "field": "careRoute",
+      "outputId": "routePct",
+      "evaluationDate": "2026-08-15",
+      "valid": ["specialized_inpatient", 40],
+      "cases": [
+        ["", null],
+        ["unknown_route", null],
+        ["central_old", null]
+      ],
+      "basis": "Điều 22.4 Luật 51/2024/QH15 + NĐ 188/2025 Điều 19: 12 statutory 3-tier hospital care routes"
+    },
+    "priorH1QualifyingCopayField": {
+      "field": "priorH1QualifyingCopayVnd",
+      "outputId": "h2RequiredCopayVnd",
+      "evaluationDate": "2026-08-15",
+      "valid": ["7020000", 7590000],
+      "cases": [
+        ["", null],
+        ["-1", null],
+        ["500000001", null],
+        ["7,020,000", null]
+      ],
+      "basis": "Điều 18.2.c NĐ 188/2025: Prior 2026-H1 qualifying co-pay 0..500,000,000 VND"
+    },
+    "priorH2QualifyingCopayField": {
+      "field": "priorH2QualifyingCopayVnd",
+      "outputId": "remainingCapBeforeVisitVnd",
+      "evaluationDate": "2026-08-15",
+      "valid": ["10000000", 5180000],
+      "cases": [
+        ["", null],
+        ["-100", null],
+        ["500000001", null],
+        ["10,000,000", null]
+      ],
+      "basis": "Prior 2026-H2 qualifying co-pay 0..500,000,000 VND (must be 0 in 2026-H1)"
+    },
+    "priorH2InH1GuardField": {
+      "field": "priorH2QualifyingCopayVnd",
+      "outputId": "effective2026CapVnd",
+      "evaluationDate": "2026-05-15",
+      "valid": [
+        { "evalPeriod": "2026-H1", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "1000000", "visitNonBhytCostVnd": "0" },
+        14040000
+      ],
+      "cases": [
+        [{ "evalPeriod": "2026-H1", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "1", "visitCoveredCostVnd": "1000000", "visitNonBhytCostVnd": "0" }, null],
+        [{ "evalPeriod": "2026-H1", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "1000000", "visitCoveredCostVnd": "1000000", "visitNonBhytCostVnd": "0" }, null]
+      ],
+      "basis": "Chronological guard: priorH2QualifyingCopayVnd > 0 rejected when evalPeriod = 2026-H1"
+    },
+    "visitCoveredCostField": {
+      "field": "visitCoveredCostVnd",
+      "outputId": "visitBhytPaysVnd",
+      "evaluationDate": "2026-08-15",
+      "valid": ["40000000", 34820000],
+      "cases": [
+        ["", null],
+        ["-1", null],
+        ["2000000001", null],
+        ["40.5", null]
+      ],
+      "basis": "Current visit BHYT-covered cost 0..2,000,000,000 VND"
+    },
+    "visitNonBhytCostField": {
+      "field": "visitNonBhytCostVnd",
+      "outputId": "visitPatientPaysVnd",
+      "evaluationDate": "2026-08-15",
+      "valid": ["2500000", 7680000],
+      "cases": [
+        ["", null],
+        ["-1", null],
+        ["2000000001", null],
+        ["2,500,000", null]
+      ],
+      "basis": "Điều 20 NĐ 188/2025: Non-BHYT / on-demand surcharge 0..2,000,000,000 VND (never counts toward 6x cap)"
+    }
+  },
+  "boundaries": {
+    "smallVisit15PctH2Boundary": {
+      "field": "visitCoveredCostVnd",
+      "outputId": "visitPatientPaysVnd",
+      "evaluationDate": "2026-08-15",
+      "before": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "0", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "379499", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "at": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "0", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "379500", "visitNonBhytCostVnd": "0" },
+        75900
+      ],
+      "after": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "0", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "379505", "visitNonBhytCostVnd": "0" },
+        75901
+      ],
+      "basis": "Điều 22.1.b + NĐ 188 Điều 17.1: 2026-H2 strict '< 379,500 VND' single-visit 100% exemption cliff"
+    },
+    "smallVisit15PctH1Boundary": {
+      "field": "visitCoveredCostVnd",
+      "outputId": "visitPatientPaysVnd",
+      "evaluationDate": "2026-04-15",
+      "before": [
+        { "evalPeriod": "2026-H1", "benefitRatePct": "80", "has5YearsContinuous": "0", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "350999", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "at": [
+        { "evalPeriod": "2026-H1", "benefitRatePct": "80", "has5YearsContinuous": "0", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "351000", "visitNonBhytCostVnd": "0" },
+        70200
+      ],
+      "after": [
+        { "evalPeriod": "2026-H1", "benefitRatePct": "80", "has5YearsContinuous": "0", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "351005", "visitNonBhytCostVnd": "0" },
+        70201
+      ],
+      "basis": "Điều 22.1.b + NĐ 188 Điều 17.1: 2026-H1 strict '< 351,000 VND' single-visit 100% exemption cliff"
+    },
+    "capH2StrictGtBoundary": {
+      "field": "priorH2QualifyingCopayVnd",
+      "outputId": "visitCapExemptionSavedVnd",
+      "evaluationDate": "2026-10-01",
+      "before": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "14179999", "visitCoveredCostVnd": "5000000", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "at": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "14180000", "visitCoveredCostVnd": "5000000", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "after": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "0", "priorH2QualifyingCopayVnd": "14180001", "visitCoveredCostVnd": "5000000", "visitNonBhytCostVnd": "0" },
+        1
+      ],
+      "basis": "Điều 22.1.d: 2026-H2 strict '>' 15,180,000 VND exemption trigger (14,180,000 + 1,000,000 = 0 saved; +1 VND = 1 VND saved)"
+    },
+    "midYearH1BypassBoundary": {
+      "field": "priorH1QualifyingCopayVnd",
+      "outputId": "h2RequiredCopayVnd",
+      "evaluationDate": "2026-08-01",
+      "before": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "14039999", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "0", "visitNonBhytCostVnd": "0" },
+        1
+      ],
+      "at": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "14040000", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "0", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "after": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "14040001", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "0", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "basis": "Điều 18.2.c NĐ 188/2025: H1 >= 14,040,000 VND bypasses H2 mid-year transition formula"
+    },
+    "capH1ExactBoundary": {
+      "field": "priorH1QualifyingCopayVnd",
+      "outputId": "visitCapExemptionSavedVnd",
+      "evaluationDate": "2026-05-01",
+      "before": [
+        { "evalPeriod": "2026-H1", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "13039999", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "5000000", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "at": [
+        { "evalPeriod": "2026-H1", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "13040000", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "5000000", "visitNonBhytCostVnd": "0" },
+        0
+      ],
+      "after": [
+        { "evalPeriod": "2026-H1", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "13040001", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "5000000", "visitNonBhytCostVnd": "0" },
+        1
+      ],
+      "basis": "Điều 22.1.d: 2026-H1 strict '>' 14,040,000 VND exemption trigger"
+    },
+    "midYearHalfUpRoundingBoundary": {
+      "field": "priorH1QualifyingCopayVnd",
+      "outputId": "h2RequiredCopayVnd",
+      "evaluationDate": "2026-08-01",
+      "before": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "5999999", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "0", "visitNonBhytCostVnd": "0" },
+        8692822
+      ],
+      "at": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "6000000", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "0", "visitNonBhytCostVnd": "0" },
+        8692821
+      ],
+      "after": [
+        { "evalPeriod": "2026-H2", "benefitRatePct": "80", "has5YearsContinuous": "1", "careRoute": "in_network", "priorH1QualifyingCopayVnd": "6000001", "priorH2QualifyingCopayVnd": "0", "visitCoveredCostVnd": "0", "visitNonBhytCostVnd": "0" },
+        8692819
+      ],
+      "basis": "Điều 18.2.c estimator half-up rounding monotonicity around 6,000,000 VND H1 co-pay"
+    }
+  }
+}

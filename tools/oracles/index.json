@@ -1,0 +1,1740 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "vn-bhyt-cap",
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "15,180,000",
+        null
+      ],
+      "min": "0",
+      "max": "2000000000",
+      "extra": [
+        [
+          "379500",
+          379500
+        ],
+        [
+          "15180000",
+          15180000
+        ],
+        [
+          "2000000000",
+          2000000000
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "1000.5",
+          null
+        ]
+      ],
+      "basis": "VN-BHYT-AMOUNT: Strict integer VND parser (0 decimals, ungrouped, unsigned, 0..2,000,000,000)"
+    },
+    "fields": {
+      "evalPeriodField": {
+        "field": "evalPeriod",
+        "outputId": "activeBaseSalaryVnd",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "2026-H2",
+          2530000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2025-H2",
+            null
+          ],
+          [
+            "2027-H1",
+            null
+          ]
+        ],
+        "basis": "Dual-period 2026 enum (2026-H2 = 2,530,000 VND per NĐ 161/2026; 2026-H1 = 2,340,000 VND per NĐ 73/2024)"
+      },
+      "benefitRatePctField": {
+        "field": "benefitRatePct",
+        "outputId": "baseBenefitRatePct",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "95",
+          95
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "70",
+            null
+          ],
+          [
+            "110",
+            null
+          ]
+        ],
+        "basis": "Điều 22.1 Luật 51/2024/QH15 + Nghị quyết 261/2025/QH15: Benefit rate enum (80 | 95 | 100)"
+      },
+      "has5YearsContinuousField": {
+        "field": "has5YearsContinuous",
+        "outputId": "visitCapExemptionSavedVnd",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "1",
+          2820000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "2",
+            null
+          ]
+        ],
+        "basis": "Điều 22.1.d + NĐ 188/2025 Điều 18.1: 5-year continuous participation boolean flag (0 | 1)"
+      },
+      "careRouteField": {
+        "field": "careRoute",
+        "outputId": "routePct",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "specialized_inpatient",
+          40
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "unknown_route",
+            null
+          ],
+          [
+            "central_old",
+            null
+          ]
+        ],
+        "basis": "Điều 22.4 Luật 51/2024/QH15 + NĐ 188/2025 Điều 19: 12 statutory 3-tier hospital care routes"
+      },
+      "priorH1QualifyingCopayField": {
+        "field": "priorH1QualifyingCopayVnd",
+        "outputId": "h2RequiredCopayVnd",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "7020000",
+          7590000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "7,020,000",
+            null
+          ]
+        ],
+        "basis": "Điều 18.2.c NĐ 188/2025: Prior 2026-H1 qualifying co-pay 0..500,000,000 VND"
+      },
+      "priorH2QualifyingCopayField": {
+        "field": "priorH2QualifyingCopayVnd",
+        "outputId": "remainingCapBeforeVisitVnd",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "10000000",
+          5180000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "10,000,000",
+            null
+          ]
+        ],
+        "basis": "Prior 2026-H2 qualifying co-pay 0..500,000,000 VND (must be 0 in 2026-H1)"
+      },
+      "priorH2InH1GuardField": {
+        "field": "priorH2QualifyingCopayVnd",
+        "outputId": "effective2026CapVnd",
+        "evaluationDate": "2026-05-15",
+        "valid": [
+          {
+            "evalPeriod": "2026-H1",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "1000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          14040000
+        ],
+        "cases": [
+          [
+            {
+              "evalPeriod": "2026-H1",
+              "priorH1QualifyingCopayVnd": "0",
+              "priorH2QualifyingCopayVnd": "1",
+              "visitCoveredCostVnd": "1000000",
+              "visitNonBhytCostVnd": "0"
+            },
+            null
+          ],
+          [
+            {
+              "evalPeriod": "2026-H1",
+              "priorH1QualifyingCopayVnd": "0",
+              "priorH2QualifyingCopayVnd": "1000000",
+              "visitCoveredCostVnd": "1000000",
+              "visitNonBhytCostVnd": "0"
+            },
+            null
+          ]
+        ],
+        "basis": "Chronological guard: priorH2QualifyingCopayVnd > 0 rejected when evalPeriod = 2026-H1"
+      },
+      "visitCoveredCostField": {
+        "field": "visitCoveredCostVnd",
+        "outputId": "visitBhytPaysVnd",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "40000000",
+          34820000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2000000001",
+            null
+          ],
+          [
+            "40.5",
+            null
+          ]
+        ],
+        "basis": "Current visit BHYT-covered cost 0..2,000,000,000 VND"
+      },
+      "visitNonBhytCostField": {
+        "field": "visitNonBhytCostVnd",
+        "outputId": "visitPatientPaysVnd",
+        "evaluationDate": "2026-08-15",
+        "valid": [
+          "2500000",
+          7680000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2000000001",
+            null
+          ],
+          [
+            "2,500,000",
+            null
+          ]
+        ],
+        "basis": "Điều 20 NĐ 188/2025: Non-BHYT / on-demand surcharge 0..2,000,000,000 VND (never counts toward 6x cap)"
+      }
+    },
+    "boundaries": {
+      "smallVisit15PctH2Boundary": {
+        "field": "visitCoveredCostVnd",
+        "outputId": "visitPatientPaysVnd",
+        "evaluationDate": "2026-08-15",
+        "before": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "0",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "379499",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "0",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "379500",
+            "visitNonBhytCostVnd": "0"
+          },
+          75900
+        ],
+        "after": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "0",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "379505",
+            "visitNonBhytCostVnd": "0"
+          },
+          75901
+        ],
+        "basis": "Điều 22.1.b + NĐ 188 Điều 17.1: 2026-H2 strict '< 379,500 VND' single-visit 100% exemption cliff"
+      },
+      "smallVisit15PctH1Boundary": {
+        "field": "visitCoveredCostVnd",
+        "outputId": "visitPatientPaysVnd",
+        "evaluationDate": "2026-04-15",
+        "before": [
+          {
+            "evalPeriod": "2026-H1",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "0",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "350999",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "evalPeriod": "2026-H1",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "0",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "351000",
+            "visitNonBhytCostVnd": "0"
+          },
+          70200
+        ],
+        "after": [
+          {
+            "evalPeriod": "2026-H1",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "0",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "351005",
+            "visitNonBhytCostVnd": "0"
+          },
+          70201
+        ],
+        "basis": "Điều 22.1.b + NĐ 188 Điều 17.1: 2026-H1 strict '< 351,000 VND' single-visit 100% exemption cliff"
+      },
+      "capH2StrictGtBoundary": {
+        "field": "priorH2QualifyingCopayVnd",
+        "outputId": "visitCapExemptionSavedVnd",
+        "evaluationDate": "2026-10-01",
+        "before": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "14179999",
+            "visitCoveredCostVnd": "5000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "14180000",
+            "visitCoveredCostVnd": "5000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "after": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "0",
+            "priorH2QualifyingCopayVnd": "14180001",
+            "visitCoveredCostVnd": "5000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          1
+        ],
+        "basis": "Điều 22.1.d: 2026-H2 strict '>' 15,180,000 VND exemption trigger (14,180,000 + 1,000,000 = 0 saved; +1 VND = 1 VND saved)"
+      },
+      "midYearH1BypassBoundary": {
+        "field": "priorH1QualifyingCopayVnd",
+        "outputId": "h2RequiredCopayVnd",
+        "evaluationDate": "2026-08-01",
+        "before": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "14039999",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "0",
+            "visitNonBhytCostVnd": "0"
+          },
+          1
+        ],
+        "at": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "14040000",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "0",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "after": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "14040001",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "0",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "basis": "Điều 18.2.c NĐ 188/2025: H1 >= 14,040,000 VND bypasses H2 mid-year transition formula"
+      },
+      "capH1ExactBoundary": {
+        "field": "priorH1QualifyingCopayVnd",
+        "outputId": "visitCapExemptionSavedVnd",
+        "evaluationDate": "2026-05-01",
+        "before": [
+          {
+            "evalPeriod": "2026-H1",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "13039999",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "5000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "evalPeriod": "2026-H1",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "13040000",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "5000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          0
+        ],
+        "after": [
+          {
+            "evalPeriod": "2026-H1",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "13040001",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "5000000",
+            "visitNonBhytCostVnd": "0"
+          },
+          1
+        ],
+        "basis": "Điều 22.1.d: 2026-H1 strict '>' 14,040,000 VND exemption trigger"
+      },
+      "midYearHalfUpRoundingBoundary": {
+        "field": "priorH1QualifyingCopayVnd",
+        "outputId": "h2RequiredCopayVnd",
+        "evaluationDate": "2026-08-01",
+        "before": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "5999999",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "0",
+            "visitNonBhytCostVnd": "0"
+          },
+          8692822
+        ],
+        "at": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "6000000",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "0",
+            "visitNonBhytCostVnd": "0"
+          },
+          8692821
+        ],
+        "after": [
+          {
+            "evalPeriod": "2026-H2",
+            "benefitRatePct": "80",
+            "has5YearsContinuous": "1",
+            "careRoute": "in_network",
+            "priorH1QualifyingCopayVnd": "6000001",
+            "priorH2QualifyingCopayVnd": "0",
+            "visitCoveredCostVnd": "0",
+            "visitNonBhytCostVnd": "0"
+          },
+          8692819
+        ],
+        "basis": "Điều 18.2.c estimator half-up rounding monotonicity around 6,000,000 VND H1 co-pay"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "vn-01-h2-std-80-cross-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-08-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: 2026-H2 standard 80% employee, 5+ yrs, in-network visit crossing 15,180,000 VND cap mid-visit (H1=0)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "10000000",
+        "visitCoveredCostVnd": "40000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "15180000",
+        "h2RequiredCopayVnd": "15180000",
+        "remainingCapBeforeVisitVnd": "5180000",
+        "visitPreCapBhytPaysVnd": "32000000",
+        "visitCapExemptionSavedVnd": "2820000",
+        "visitBhytPaysVnd": "34820000",
+        "visitPatientPaysVnd": "5180000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "15180000",
+        "totalPreCapQualifyingCopayAfterVisitVnd": "18000000",
+        "remainingCapAfterVisitVnd": "0",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-02-h2-midyear-exact-3m-h1",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-09-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: 2026-H2 Điều 18.2.c mid-year transition with exact 3 months H1 co-pay (7,020,000 -> H2 req 7,590,000)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "7020000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "50000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14610000",
+        "h2RequiredCopayVnd": "7590000",
+        "remainingCapBeforeVisitVnd": "7590000",
+        "visitCapExemptionSavedVnd": "2410000",
+        "visitBhytPaysVnd": "42410000",
+        "visitPatientPaysVnd": "7590000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "14610000",
+        "remainingCapAfterVisitVnd": "0",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-03-h2-midyear-halfup-6m-h1",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-09-10",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: 2026-H2 Điều 18.2.c mid-year transition with 6,000,000 H1 co-pay (exact 8,692,820.5128 -> 8,692,821 estimator half-up)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "6000000",
+        "priorH2QualifyingCopayVnd": "2000000",
+        "visitCoveredCostVnd": "20000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14692821",
+        "h2RequiredCopayVnd": "8692821",
+        "remainingCapBeforeVisitVnd": "6692821",
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "16000000",
+        "visitPatientPaysVnd": "4000000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "12000000",
+        "remainingCapAfterVisitVnd": "2692821",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-04-h2-h1-already-met-14040k",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-07-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: 2026-H2 H1 already met 14,040,000 -> Điều 18.2.c formula bypassed, 100% covered exempt + 2.5M non-BHYT VIP surcharge"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "14040000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "15000000",
+        "visitNonBhytCostVnd": "2500000"
+      },
+      "expected": {
+        "effective2026CapVnd": "14040000",
+        "h2RequiredCopayVnd": "0",
+        "remainingCapBeforeVisitVnd": "0",
+        "visitCapExemptionSavedVnd": "3000000",
+        "visitBhytPaysVnd": "15000000",
+        "visitPatientPaysVnd": "2500000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "14040000",
+        "remainingCapAfterVisitVnd": "0",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-05-h1-pensioner-95-accumulating",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-04-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5a: 2026-H1 95% pensioner (Điều 22.1.đ), 14,040,000 cap, accumulating"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "95",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "8000000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "60000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14040000",
+        "h2RequiredCopayVnd": "0",
+        "remainingCapBeforeVisitVnd": "6040000",
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "57000000",
+        "visitPatientPaysVnd": "3000000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "11000000",
+        "remainingCapAfterVisitVnd": "3040000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-06-h1-nearpoor-100-nq261",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-04-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5b: 2026-H1 100% near-poor / >=75 social pension under Nghị quyết 261/2025/QH15"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "100",
+        "has5YearsContinuous": "0",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "60000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14040000",
+        "visitBhytPaysVnd": "60000000",
+        "visitPatientPaysVnd": "0",
+        "visitCapExemptionSavedVnd": "0",
+        "remainingCapAfterVisitVnd": "14040000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-07-h2-small-visit-below-15pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-08-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6a: 2026-H2 single visit 379,000 VND (< 379,500) -> 100% automatic exemption"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "379000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "isSmallVisitExempt": true,
+        "visitBhytPaysVnd": "379000",
+        "visitPatientPaysVnd": "0",
+        "visitCapExemptionSavedVnd": "0",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-08-h2-small-visit-at-15pct-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-08-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6b: 2026-H2 single visit exactly 379,500 VND (NOT strictly < 15%) -> standard 80%/20%"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "379500",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "isSmallVisitExempt": false,
+        "visitBhytPaysVnd": "303600",
+        "visitPatientPaysVnd": "75900",
+        "visitCapExemptionSavedVnd": "0",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-09-h2-basic-outpatient-50-70-qualifying",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-08-20",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7a: 2026-H2 Điều 22.4.e basic_outpatient_50_70 (50% eligible, qualifies for 6x cap)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "basic_outpatient_50_70",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15000000",
+        "visitCoveredCostVnd": "4000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "50",
+        "routeCountsTowardCap": true,
+        "bhytEligibleBaseVnd": "2000000",
+        "outOfNetworkPenaltyVnd": "2000000",
+        "visitCapExemptionSavedVnd": "220000",
+        "visitBhytPaysVnd": "1820000",
+        "visitPatientPaysVnd": "2180000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "15180000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-10-h1-basic-outpatient-50-70-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-05-20",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7b: 2026-H1 basic_outpatient_50_70 before 2026-07-01 schedule -> 0% BHYT, 0 cap credit"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "basic_outpatient_50_70",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "4000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "0",
+        "routeCountsTowardCap": false,
+        "bhytEligibleBaseVnd": "0",
+        "outOfNetworkPenaltyVnd": "4000000",
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "0",
+        "visitPatientPaysVnd": "4000000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-11-h2-specialized-old-prov-outpatient-4h",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-08-20",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7c: 2026-H2 Điều 22.4.h specialized_old_provincial_outpatient (50% BHYT but EXCLUDED from 6x cap)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "specialized_old_provincial_outpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15000000",
+        "visitCoveredCostVnd": "4000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "50",
+        "routeCountsTowardCap": false,
+        "bhytEligibleBaseVnd": "2000000",
+        "outOfNetworkPenaltyVnd": "2000000",
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "1600000",
+        "visitPatientPaysVnd": "2400000",
+        "remainingCapAfterVisitVnd": "180000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-12-h2-basic-inpatient-4d-nonqualifying",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-10-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8a: 2026-H2 Điều 22.4.d basic_inpatient (100% benefit rate, EXCLUDED from 6x cap even at threshold)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "basic_inpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15180000",
+        "visitCoveredCostVnd": "20000000",
+        "visitNonBhytCostVnd": "1000000"
+      },
+      "expected": {
+        "routePct": "100",
+        "routeCountsTowardCap": false,
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "16000000",
+        "visitPatientPaysVnd": "5000000",
+        "activeExemptionStatus": "AT_THRESHOLD"
+      }
+    },
+    {
+      "id": "vn-13-h2-specialized-inpatient-4g-40pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-10-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8b: 2026-H2 Điều 22.4.g specialized_inpatient (40% of 80% = 32%, EXCLUDED from 6x cap)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "specialized_inpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15180000",
+        "visitCoveredCostVnd": "20000000",
+        "visitNonBhytCostVnd": "1000000"
+      },
+      "expected": {
+        "routePct": "40",
+        "routeCountsTowardCap": false,
+        "bhytEligibleBaseVnd": "8000000",
+        "outOfNetworkPenaltyVnd": "12000000",
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "6400000",
+        "visitPatientPaysVnd": "14600000",
+        "activeExemptionStatus": "AT_THRESHOLD"
+      }
+    },
+    {
+      "id": "vn-14-h2-under-5yr-over-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-10-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9a: 2026-H2 <5 years continuous (e.g., gap >90d), co-pay exceeds 15,180,000 -> OVER_CAP_NEED_5YR, 0 saved"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "14000000",
+        "visitCoveredCostVnd": "10000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "8000000",
+        "visitPatientPaysVnd": "2000000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "16000000",
+        "activeExemptionStatus": "OVER_CAP_NEED_5YR"
+      }
+    },
+    {
+      "id": "vn-15-h2-rare-severe-bypass-4a",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-10-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9b: 2026-H2 Điều 22.4.a rare_severe_bypass (TT 01/2025) with 5+ yrs -> qualifies for 6x cap"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "rare_severe_bypass",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "14000000",
+        "visitCoveredCostVnd": "10000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "100",
+        "routeCountsTowardCap": true,
+        "visitCapExemptionSavedVnd": "820000",
+        "visitBhytPaysVnd": "8820000",
+        "visitPatientPaysVnd": "1180000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-16-h2-exact-threshold-at-15180k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-11-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 10a: 2026-H2 exact equality === 15,180,000 -> AT_THRESHOLD (strict > required for EXEMPT_100)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "13180000",
+        "visitCoveredCostVnd": "10000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "8000000",
+        "visitPatientPaysVnd": "2000000",
+        "remainingCapAfterVisitVnd": "0",
+        "atExactThreshold": true,
+        "strictlyExceededCap": false,
+        "activeExemptionStatus": "AT_THRESHOLD"
+      }
+    },
+    {
+      "id": "vn-17-h2-special-region-inpatient-4b",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-11-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 10b: 2026-H2 Điều 22.4.b special_region_inpatient (qualifies toward 6x cap & 5-yr exemption)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "special_region_inpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15000000",
+        "visitCoveredCostVnd": "5000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "100",
+        "routeCountsTowardCap": true,
+        "visitCapExemptionSavedVnd": "820000",
+        "visitBhytPaysVnd": "4820000",
+        "visitPatientPaysVnd": "180000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-18-h2-strict-gt-1vnd-over-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-11-02",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "Strict > boundary: prior at exact 15,180,000 + next 500,000 visit (100,000 co-pay) -> full 100,000 exempted, EXEMPT_100"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15180000",
+        "visitCoveredCostVnd": "500000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "remainingCapBeforeVisitVnd": "0",
+        "visitCapExemptionSavedVnd": "100000",
+        "visitBhytPaysVnd": "500000",
+        "visitPatientPaysVnd": "0",
+        "strictlyExceededCap": true,
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-19-h2-primary-level-100pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-08-05",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "Điều 22.1.c primary_level facility: automatic 100% coverage even for 80% card above 15% threshold"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "primary_level",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "2000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "isPrimaryExempt": true,
+        "visitBhytPaysVnd": "2000000",
+        "visitPatientPaysVnd": "0",
+        "visitCapExemptionSavedVnd": "0",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-20-h2-basic-old-district-4dd",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-08-10",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "Điều 22.4.đ basic_old_district: 100% benefit rate & qualifies for 6x cap"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "basic_old_district",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "14500000",
+        "visitCoveredCostVnd": "5000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "100",
+        "routeCountsTowardCap": true,
+        "visitCapExemptionSavedVnd": "320000",
+        "visitBhytPaysVnd": "4320000",
+        "visitPatientPaysVnd": "680000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-21-h2-basic-outpatient-lt50-19-1",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-08-12",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "Điều 22.4.e + NĐ 188 Điều 19.1 basic_outpatient_lt50 (<50 pts or provisional): 100% & qualifies for 6x cap"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "basic_outpatient_lt50",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "14800000",
+        "visitCoveredCostVnd": "3000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "100",
+        "routeCountsTowardCap": true,
+        "visitCapExemptionSavedVnd": "220000",
+        "visitBhytPaysVnd": "2620000",
+        "visitPatientPaysVnd": "380000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-22-h2-specialized-old-prov-inpatient-4h",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-09-05",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "Điều 22.4.h specialized_old_provincial_inpatient: 100% benefit rate all year, EXCLUDED from 6x cap"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "specialized_old_provincial_inpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15000000",
+        "visitCoveredCostVnd": "10000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "100",
+        "routeCountsTowardCap": false,
+        "visitCapExemptionSavedVnd": "0",
+        "visitBhytPaysVnd": "8000000",
+        "visitPatientPaysVnd": "2000000",
+        "remainingCapAfterVisitVnd": "180000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-23-h1-specialized-old-prov-outpatient-0pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-03-10",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "2026-H1 Điều 22.4.h specialized_old_provincial_outpatient before 2026-07-01 -> 0% BHYT"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "specialized_old_provincial_outpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "5000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "routePct": "0",
+        "routeCountsTowardCap": false,
+        "visitBhytPaysVnd": "0",
+        "visitPatientPaysVnd": "5000000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-24-h2-specialized-outpatient-0pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-09-15",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "2026-H2 specialized_outpatient (standard bypass, non-rare/non-old-prov) -> 0% BHYT, 0 cap credit"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "specialized_outpatient",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "15180000",
+        "visitCoveredCostVnd": "3000000",
+        "visitNonBhytCostVnd": "500000"
+      },
+      "expected": {
+        "routePct": "0",
+        "routeCountsTowardCap": false,
+        "visitBhytPaysVnd": "0",
+        "visitPatientPaysVnd": "3500000",
+        "activeExemptionStatus": "AT_THRESHOLD"
+      }
+    },
+    {
+      "id": "vn-25-h1-small-visit-below-351k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-02-20",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "2026-H1 single visit 350,999 VND (< 351,000) -> 100% automatic exemption"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "350999",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "isSmallVisitExempt": true,
+        "visitBhytPaysVnd": "350999",
+        "visitPatientPaysVnd": "0",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-26-h1-small-visit-at-351k-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-02-20",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "2026-H1 single visit exactly 351,000 VND (=== 15%) -> standard 80%/20%"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "351000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "isSmallVisitExempt": false,
+        "visitBhytPaysVnd": "280800",
+        "visitPatientPaysVnd": "70200",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-27-h1-cross-14040k-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-06-25",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "2026-H1 crossing 14,040,000 VND cap mid-visit"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "12000000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "20000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14040000",
+        "remainingCapBeforeVisitVnd": "2040000",
+        "visitCapExemptionSavedVnd": "1960000",
+        "visitBhytPaysVnd": "17960000",
+        "visitPatientPaysVnd": "2040000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "14040000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-28-h2-prior-historical-excess-h1",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-07-10",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "2026-H2 with prior H1 co-pay 15,000,000 (> 14,040,000) -> priorHistoricalExcessVnd = 960,000, H2 visit 100% exempt"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "15000000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "10000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14040000",
+        "h2RequiredCopayVnd": "0",
+        "priorHistoricalExcessVnd": "960000",
+        "visitCapExemptionSavedVnd": "2000000",
+        "visitBhytPaysVnd": "10000000",
+        "visitPatientPaysVnd": "0",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-29-h2-prior-historical-excess-h2",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-11-20",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "2026-H2 with prior H2 co-pay 16,000,000 (> 15,180,000) -> priorHistoricalExcessVnd = 820,000, current visit 0"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "16000000",
+        "visitCoveredCostVnd": "0",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "15180000",
+        "priorHistoricalExcessVnd": "820000",
+        "visitBhytPaysVnd": "0",
+        "visitPatientPaysVnd": "0",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-30-h2-small-visit-on-50pct-route",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-08-25",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "Điều 17.2 NĐ 188/2025: single visit 300,000 VND (< 379,500) on 50% basic_outpatient_50_70 -> base rate becomes 100%, BHYT pays 50% x 100% = 150,000"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "0",
+        "careRoute": "basic_outpatient_50_70",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "300000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "isSmallVisitExempt": true,
+        "routePct": "50",
+        "bhytEligibleBaseVnd": "150000",
+        "outOfNetworkPenaltyVnd": "150000",
+        "visitBhytPaysVnd": "150000",
+        "visitPatientPaysVnd": "150000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-31-h2-pensioner-95-cross-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "evaluationDate": "2026-10-10",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "2026-H2 95% pensioner crossing 15,180,000 cap on major 100M surgery (pre-cap 5% = 5M, remaining 1.18M)"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "95",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "14000000",
+        "visitCoveredCostVnd": "100000000",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "remainingCapBeforeVisitVnd": "1180000",
+        "visitCapExemptionSavedVnd": "3820000",
+        "visitBhytPaysVnd": "98820000",
+        "visitPatientPaysVnd": "1180000",
+        "totalPaidQualifyingCopayAfterVisitVnd": "15180000",
+        "activeExemptionStatus": "EXEMPT_100"
+      }
+    },
+    {
+      "id": "vn-32-h2-midyear-1m-h1-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "2026-H2 boundary date 2026-07-01: C_H1 = 2,340,000 (exact 1 mo old base) -> h2Required = 5 x 2,530,000 = 12,650,000, cap = 14,990,000"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "2340000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "0",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "h2RequiredCopayVnd": "12650000",
+        "effective2026CapVnd": "14990000",
+        "remainingCapAfterVisitVnd": "12650000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    },
+    {
+      "id": "vn-33-h1-last-day-2026-06-30",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-06-30",
+      "ruleVersion": "vn-bhyt-cap-2026-h1",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 73/2024/ND-CP"
+      ],
+      "derivation": [
+        "2026-H1 last valid day 2026-06-30: exact cap 14,040,000 boundary -> AT_THRESHOLD"
+      ],
+      "input": {
+        "evalPeriod": "2026-H1",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "14040000",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "0",
+        "visitNonBhytCostVnd": "0"
+      },
+      "expected": {
+        "effective2026CapVnd": "14040000",
+        "remainingCapAfterVisitVnd": "0",
+        "atExactThreshold": true,
+        "strictlyExceededCap": false,
+        "activeExemptionStatus": "AT_THRESHOLD"
+      }
+    },
+    {
+      "id": "vn-34-h2-zero-cost-visit-only-nonbhyt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "vn-bhyt-cap-2026-h2",
+      "sourceRefs": [
+        "Law 51/2024/QH15 Art. 22 & Art. 3.5.b",
+        "Decree 188/2025/ND-CP Art. 17-20",
+        "Resolution 261/2025/QH15 Art. 2.1.a",
+        "Decree 161/2026/ND-CP"
+      ],
+      "derivation": [
+        "2026-H2 last day 2026-12-31: 0 covered BHYT cost + 3,500,000 pure non-BHYT on-demand service -> 0 BHYT, 3,500,000 patient"
+      ],
+      "input": {
+        "evalPeriod": "2026-H2",
+        "benefitRatePct": "80",
+        "has5YearsContinuous": "1",
+        "careRoute": "in_network",
+        "priorH1QualifyingCopayVnd": "0",
+        "priorH2QualifyingCopayVnd": "0",
+        "visitCoveredCostVnd": "0",
+        "visitNonBhytCostVnd": "3500000"
+      },
+      "expected": {
+        "isSmallVisitExempt": false,
+        "visitBhytPaysVnd": "0",
+        "visitPatientPaysVnd": "3500000",
+        "remainingCapAfterVisitVnd": "15180000",
+        "activeExemptionStatus": "ACCUMULATING"
+      }
+    }
+  ]
+}
