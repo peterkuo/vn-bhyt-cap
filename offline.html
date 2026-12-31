@@ -10,7 +10,7 @@
   <meta property="og:title" content="BHYT 5 Năm Liên Tục &amp; Trần Đồng Chi Trả 2026 (VN)">
   <meta property="og:description" content="Công cụ tính toán chính xác bằng số nguyên BigInt (VND) cho quyền lợi BHYT 5 năm liên tục 2026, công thức chuyển tiếp lương cơ sở 01/07/2026 và phân cấp tuyến KCB ngoại tuyến.">
   <title>BHYT 5 Năm Liên Tục &amp; Trần Đồng Chi Trả 2026</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-AX3GIi1UM/qNrTzvJpzc4+pukkUeFLiSQa00PD6Snzw=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-mUr60nBibcjAFkxYeNvUkCnxgSvlW8di2JVnFIH/0V4=' 'sha256-8Gpz6WfIojTmCr8tEehsn1mBLgKQeg601IwovfgvKTQ=' 'sha256-IaetY8LMB+dk53wCvv3ScIJI8nFIqvEiul6zBfdm2BQ='; style-src 'sha256-HL5/W/PMha/9jc+wl4TewRtYlfDTB4vGeJCFl92ZAGE='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-AX3GIi1UM/qNrTzvJpzc4+pukkUeFLiSQa00PD6Snzw=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-mUr60nBibcjAFkxYeNvUkCnxgSvlW8di2JVnFIH/0V4=' 'sha256-8Gpz6WfIojTmCr8tEehsn1mBLgKQeg601IwovfgvKTQ=' 'sha256-IaetY8LMB+dk53wCvv3ScIJI8nFIqvEiul6zBfdm2BQ='; style-src 'sha256-oUTkUKzZML55Uox/2FcEre8MVK8wY3p/80hf8o0xuxk='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -634,6 +634,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hero-foot-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; display: block; }
   main { width: 100%; max-width: none; }
@@ -941,7 +962,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
