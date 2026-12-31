@@ -127,7 +127,8 @@ const messages = {
     subSavedExempt: 'Miễn trực tiếp tại cơ sở KCB',
     subSavedNone: 'Chưa phát sinh miễn đợt này',
     subRemainDone: 'Đã chạm / vượt mốc năm 2026',
-    subRemainLeft: 'Cần thêm đồng chi trả hợp lệ'
+    subRemainLeft: 'Cần thêm đồng chi trả hợp lệ',
+    author: "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút."
   },
   en: {
     appTitle: 'Vietnam BHYT 5-Year Co-Payment Cap',
@@ -254,7 +255,8 @@ const messages = {
     subSavedExempt: 'Exempt directly at hospital',
     subSavedNone: 'No cap exemption this visit',
     subRemainDone: '2026 cap reached / exceeded',
-    subRemainLeft: 'Qualifying co-pay needed'
+    subRemainLeft: 'Qualifying co-pay needed',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
